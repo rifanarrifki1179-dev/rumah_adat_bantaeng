@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aspek Matematika dalam Rumah Adat Bantaeng</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+
+<style>
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(35px) scale(0.98); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes pageLeave {
+  from { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  to { opacity: 0; transform: translateY(-35px) scale(0.98); filter: blur(3px); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes softZoom {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.page-transition { animation: pageEnter 650ms ease both; }
+.page-transition.is-leaving { animation: pageLeave 450ms ease both; }
+
+.page-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0);
+  pointer-events: none;
+  transition: background 450ms ease;
+  z-index: 9999;
+}
+
+.page-overlay.is-active { background: rgba(24, 24, 27, 0.08); }
+
+header { animation: fadeSlideUp 650ms ease both; }
+
+main {
+  animation: fadeSlideUp 850ms ease both;
+  animation-delay: 120ms;
+}
+
+footer {
+  animation: fadeSlideUp 900ms ease both;
+  animation-delay: 180ms;
+}
+
+figure,
+.box,
+#mini-panorama {
+  animation: softZoom 800ms ease both;
+}
+
+.pressable {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.pressable:active { transform: scale(0.97); }
+
+body.menu-open { overflow: hidden; }
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  padding: 110px 24px 24px;
+  background: #f7f1e8;
+  border-right: 1px solid rgba(180, 83, 9, 0.25);
+  box-shadow: 20px 0 50px rgba(120, 53, 15, 0.15);
+  transform: translateX(-100%);
+  transition: transform 350ms ease;
+  z-index: 48;
+}
+
+.side-menu.open { transform: translateX(0); }
+
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0);
+  pointer-events: none;
+  transition: background 350ms ease;
+  z-index: 40;
+}
+
+.menu-backdrop.open {
+  background: rgba(24, 24, 27, 0.25);
+  pointer-events: auto;
+}
+
+.menu-link {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-weight: 600;
+  color: #3f3f46;
+  transition: 250ms ease;
+}
+
+.menu-link:hover {
+  background: #fef3c7;
+  color: #92400e;
+  transform: translateX(4px);
+}
+
+.content h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #92400e;
+  border-bottom: 4px solid #b45309;
+  padding-bottom: 10px;
+  margin-top: 45px;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+
+.content h3 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #b45309;
+  border-left: 6px solid #b45309;
+  padding-left: 14px;
+  margin-top: 30px;
+  margin-bottom: 12px;
+}
+
+.content p {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  margin-bottom: 16px;
+  color: #27272a;
+  text-align: justify;
+}
+
+.content ul {
+  margin-left: 24px;
+  margin-bottom: 18px;
+  list-style-type: disc;
+}
+
+.content li {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.box,
+.concept-source {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-left: 6px solid #b45309;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 18px 0;
+  color: #451a03;
+}
+
+.formula-inline { margin: 20px 0; }
+
+.formula-inline .math {
+  font-size: 1.08rem;
+  margin: 12px 0 18px;
+}
+
+figure { margin: 25px 0; }
+
+figure img {
+  width: 100%;
+  max-width: 760px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 18px;
+  border: 1px solid #f3d19c;
+  box-shadow: 0 16px 35px rgba(120, 53, 15, 0.12);
+  transition: transform 350ms ease, box-shadow 350ms ease;
+}
+
+figure img:hover {
+  transform: scale(1.015);
+  box-shadow: 0 20px 45px rgba(120, 53, 15, 0.2);
+}
+
+figcaption {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #92400e;
+  margin-top: 10px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+#mini-panorama {
+  width: 100%;
+  height: 450px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #f3d19c;
+  box-shadow: 0 16px 35px rgba(120, 53, 15, 0.12);
+}
+
+@media (max-width: 640px) {
+  .content h2 { font-size: 1.55rem; }
+  .content h3 { font-size: 1.25rem; }
+  .content p { font-size: 1rem; }
+  #mini-panorama { height: 320px; }
+}
+</style>
+</head>
+
+<body class="bg-[#f7f1e8] text-zinc-800 antialiased page-transition">
+
+<header class="sticky top-0 z-50 bg-[#f7f1e8]/95 backdrop-blur-md border-b border-amber-200">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-4">
+      <button 
+        id="menuBtn" 
+        type="button"
+        class="pressable inline-flex h-12 w-12 items-center justify-center rounded-xl border border-amber-200 bg-white/80 text-zinc-800 shadow-sm hover:bg-amber-100 transition relative z-50"
+        aria-label="Buka menu"
+      >
+        <span id="menuIcon" class="text-3xl leading-none">☰</span>
+      </button>
+
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold text-zinc-900">Rumah Adat Bantaeng</h1>
+        <p class="text-xs tracking-[0.25em] text-amber-700">Benteng Somba Opu</p>
+      </div>
+    </div>
+
+    <img src="assets/images/logo.png" alt="Logo" class="h-12 w-12 object-contain">
+  </div>
+</header>
+
+<div id="menuBackdrop" class="menu-backdrop"></div>
+
+<aside id="mobileMenu" class="side-menu">
+  <nav class="flex flex-col gap-3 text-sm">
+    <a href="index.html" class="menu-link">Beranda</a>
+    <a href="vtour.html" class="menu-link">Tur Virtual</a>
+    <a href="article.html" class="menu-link">Artikel Matematika</a>
+    <a href="projectivegeometri.html" class="menu-link">Projective Geometry</a>
+    <a href="3dmodel.html" class="menu-link">3D Desain</a>
+    <a href="video.html" class="menu-link">Video Drone</a>
+  </nav>
+</aside>
+
+<main class="max-w-5xl mx-auto px-6 py-12 content">
+
+  <section class="text-center mb-14">
+    <p class="inline-flex items-center justify-center rounded-full border border-amber-500 px-5 py-2 text-sm md:text-base font-semibold tracking-[0.25em] text-amber-800 mb-6 text-center">
+      ETNOMATEMATIKA RUMAH ADAT BANTAENG
+    </p>
+
+    <h1 class="text-4xl md:text-6xl font-extrabold text-amber-900 leading-tight mb-6">
+      Aspek Matematika dalam Rumah Adat Bantaeng
+    </h1>
+
+    <p class="text-lg md:text-xl text-amber-800 max-w-4xl mx-auto leading-relaxed text-center">
+      Mempelajari keterkaitan antara etnomatematika dan arsitektur pada Rumah Adat Bantaeng sebagai bagian dari warisan budaya Sulawesi Selatan.
+    </p>
+  </section>
+
+  <h3>Contoh Panorama 360°</h3>
+  <p>
+    Memutar panorama berikut membantu memvisualisasikan Rumah Adat Bantaeng dalam bentuk tur virtual, sehingga pengunjung dapat mengamati atap, ventilasi, tangga, tiang, dan susunan bangunan yang berkaitan dengan konsep matematika.
+  </p>
+  <div id="mini-panorama"></div>
+
+  <h2>1. Pendahuluan</h2>
+
+  <h3>1.A Latar Belakang</h3>
+
+  <p>
+    Rumah adat Bantaeng, Sulawesi Selatan, merupakan salah satu warisan budaya yang mencerminkan identitas serta kearifan lokal masyarakat setempat. Selain memiliki nilai historis dan sosial, rumah adat ini juga mengandung nilai ilmiah, khususnya dalam bidang matematika. Dalam kajian etnomatematika, rumah adat dipandang sebagai bentuk integrasi antara budaya dan konsep matematika yang berkembang dalam kehidupan masyarakat tradisional.
+  </p>
+
+  <p>
+    Struktur rumah adat Bantaeng yang umumnya berbentuk rumah panggung menunjukkan adanya keteraturan dan sistematis dalam proses pembangunannya. Setiap bagian rumah, seperti tiang, lantai, tangga, dan atap, memiliki ukuran dan susunan yang terorganisir dengan baik. Hal ini mencerminkan penerapan konsep matematika seperti geometri, pengukuran, pola, dan proporsi dalam kehidupan sehari-hari.
+  </p>
+
+  <p>
+    Dalam perspektif etnomatematika, unsur-unsur arsitektur rumah adat dapat dianalisis melalui berbagai konsep matematika. Tiang rumah yang berbentuk balok menunjukkan konsep bangun ruang, tangga yang tersusun beraturan mencerminkan pola dan barisan, serta atap yang berbentuk segitiga menunjukkan konsep geometri dan keseimbangan.
+  </p>
+
+  <p>
+    Pendekatan etnomatematika ini diharapkan dapat membantu memahami matematika secara lebih nyata sekaligus melestarikan nilai-nilai budaya masyarakat.
+  </p>
+
+  <h2>2. Pembahasan</h2>
+
+  <h3>2.A Konsep 1: Geometri Bangun Datar</h3>
+  <p class="concept-source"><strong>Ditemukan pada:</strong> bagian atap Rumah Adat Bantaeng.</p>
+
+  <p>
+    Pada bagian atap, bentuk yang terlihat adalah segitiga, yang merupakan bangun geometri dasar dengan sifat kokoh dan stabil. Dalam kajian etnomatematika, bentuk atap rumah adat sering kali mengandung konsep bangun datar, sudut, dan garis yang digunakan dalam konstruksi bangunan.
+  </p>
+
+  <p>
+    Bentuk segitiga pada atap menunjukkan bahwa masyarakat tradisional telah menerapkan konsep matematika secara intuitif dalam merancang bangunan yang kuat, seimbang, dan sesuai dengan kebutuhan fungsional rumah adat.
+  </p>
+
+  <figure>
+    <img src="assets/images/02.jpg" alt="Visualisasi atap Rumah Adat Bantaeng yang menerapkan konsep geometri segitiga">
+    <figcaption>Visualisasi atap Rumah Adat Bantaeng yang menerapkan konsep geometri segitiga.</figcaption>
+  </figure>
+
+  <div class="formula-inline">
+    <p><strong>Rumus luas segitiga:</strong></p>
+    <p class="math">$$L = \frac{1}{2} \times a \times t$$</p>
+
+    <ul>
+      <li><strong>L</strong> = luas segitiga</li>
+      <li><strong>a</strong> = alas</li>
+      <li><strong>t</strong> = tinggi</li>
+    </ul>
+
+    <div class="box">
+      <p><strong>Contoh soal:</strong></p>
+      <p>Atap rumah berbentuk segitiga memiliki alas 8 m dan tinggi 3 m. Tentukan luas atap tersebut.</p>
+      <p class="math">$$L = \frac{1}{2} \times 8 \times 3 = 12 \text{ m}^2$$</p>
+      <p>Jadi, luas atap = <strong>12 m²</strong>.</p>
+    </div>
+  </div>
+
+  <h3>2.B Konsep 2: Barisan Aritmetika dalam Pola Garis Sejajar Berulang</h3>
+  <p class="concept-source"><strong>Ditemukan pada:</strong> ventilasi jendela Rumah Adat Bantaeng.</p>
+
+  <p>
+    Dalam kajian etnomatematika, pola ventilasi yang tersusun secara teratur mencerminkan bahwa masyarakat telah menerapkan konsep matematika seperti pengukuran, keteraturan, dan pola berulang secara intuitif dalam kehidupan sehari-hari, khususnya dalam arsitektur rumah adat.
+  </p>
+
+  <p>
+    Struktur dan ornamen rumah adat mengandung konsep matematika seperti pola, geometri, dan hubungan bilangan yang dapat dianalisis sebagai bentuk aktivitas matematika dalam budaya.
+  </p>
+
+  <figure>
+    <img src="assets/images/03.jpg" alt="Visualisasi ventilasi jendela Rumah Adat Bantaeng yang menerapkan konsep barisan aritmetika">
+    <figcaption>Visualisasi ventilasi jendela Rumah Adat Bantaeng yang menerapkan konsep barisan aritmetika dalam pola garis sejajar berulang.</figcaption>
+  </figure>
+
+  <div class="formula-inline">
+    <p><strong>Rumus barisan aritmetika:</strong></p>
+    <p class="math">$$U_n = a + (n-1)b$$</p>
+
+    <ul>
+      <li><strong>U<sub>n</sub></strong> = posisi atau jarak elemen ke-n</li>
+      <li><strong>a</strong> = posisi awal atau garis pertama</li>
+      <li><strong>b</strong> = beda atau jarak antar garis</li>
+      <li><strong>n</strong> = urutan garis</li>
+    </ul>
+
+    <div class="box">
+      <p><strong>Contoh soal:</strong></p>
+      <p>Pada ventilasi rumah adat terdapat pola garis sejajar dengan jarak teratur. Jarak garis pertama dari tepi adalah 2 cm, dan jarak antar garis adalah 3 cm. Tentukan jarak garis ke-5 dari tepi.</p>
+      <p class="math">$$U_5 = 2 + (5-1) \times 3$$</p>
+      <p class="math">$$U_5 = 2 + 12 = 14 \text{ cm}$$</p>
+      <p>Jadi, jarak garis ke-5 dari tepi adalah <strong>14 cm</strong>.</p>
+    </div>
+  </div>
+
+  <h3>2.C Konsep 3: Trapesium pada Bentuk Tangga</h3>
+  <p class="concept-source"><strong>Ditemukan pada:</strong> tangga Rumah Adat Bantaeng.</p>
+
+  <p>
+    Bentuk tangga pada Rumah Adat Bantaeng dapat dianalisis sebagai bangun datar trapesium, karena memiliki dua sisi sejajar, yaitu sisi atas dan bawah, dengan panjang yang berbeda, serta dua sisi miring di bagian samping. Bagian bawah yang lebih lebar dibandingkan bagian atas menunjukkan adanya konsep proporsi dan keseimbangan.
+  </p>
+
+  <p>
+    Selain itu, kemiringan pada sisi tangga juga mencerminkan hubungan antara tinggi dan panjang yang termasuk dalam konsep geometri. Dalam kajian etnomatematika, bentuk trapesium pada tangga ini menunjukkan bahwa masyarakat telah menerapkan konsep matematika seperti bangun datar, pengukuran, dan keteraturan secara intuitif.
+  </p>
+
+  <figure>
+    <img src="assets/images/04.jpg" alt="Visualisasi tangga Rumah Adat Bantaeng yang menerapkan konsep geometri trapesium">
+    <figcaption>Visualisasi tangga Rumah Adat Bantaeng yang menerapkan konsep geometri trapesium.</figcaption>
+  </figure>
+
+  <div class="formula-inline">
+    <p><strong>Rumus luas trapesium:</strong></p>
+    <p class="math">$$L = \frac{1}{2}(a+b)\times t$$</p>
+
+    <ul>
+      <li><strong>a</strong> = sisi atas</li>
+      <li><strong>b</strong> = sisi bawah</li>
+      <li><strong>t</strong> = tinggi</li>
+    </ul>
+
+    <div class="box">
+      <p><strong>Contoh soal:</strong></p>
+      <p>Sebuah tangga rumah adat berbentuk trapesium memiliki sisi atas 2 m, sisi bawah 4 m, dan tinggi 3 m. Tentukan luas tangga tersebut.</p>
+      <p class="math">$$L = \frac{1}{2}(2+4)\times 3$$</p>
+      <p class="math">$$L = 9 \text{ m}^2$$</p>
+      <p>Jadi, luas tangga = <strong>9 m²</strong>.</p>
+    </div>
+  </div>
+
+  <h3>2.D Konsep 4: Bangun Ruang Balok</h3>
+  <p class="concept-source"><strong>Ditemukan pada:</strong> tiang Rumah Adat Bantaeng.</p>
+
+  <p>
+    Tiang pada Rumah Adat Bantaeng dapat dianalisis sebagai bangun ruang balok, karena memiliki tiga dimensi yaitu panjang, lebar, dan tinggi, serta sisi-sisi berbentuk persegi panjang. Secara geometris, balok memiliki rusuk, titik sudut, dan bidang yang saling tegak lurus sehingga membentuk sudut siku-siku 90 derajat.
+  </p>
+
+  <p>
+    Bentuk balok pada tiang mencerminkan konsep keseimbangan dan kestabilan, karena mampu menopang beban bangunan secara merata. Dalam kajian etnomatematika, hal ini menunjukkan bahwa masyarakat telah menerapkan konsep matematika seperti bangun ruang dan pengukuran secara intuitif dalam arsitektur tradisional.
+  </p>
+
+  <figure>
+    <img src="assets/images/05.jpg" alt="Visualisasi tiang Rumah Adat Bantaeng yang menerapkan konsep bangun ruang balok">
+    <figcaption>Visualisasi tiang Rumah Adat Bantaeng yang menerapkan konsep bangun ruang balok.</figcaption>
+  </figure>
+
+  <div class="formula-inline">
+    <p><strong>Rumus balok</strong></p>
+
+    <p><strong>1. Volume balok</strong></p>
+    <p class="math">$$V = p \times l \times t$$</p>
+
+    <ul>
+      <li><strong>p</strong> = panjang</li>
+      <li><strong>l</strong> = lebar</li>
+      <li><strong>t</strong> = tinggi</li>
+    </ul>
+
+    <p><strong>2. Luas permukaan balok</strong></p>
+    <p class="math">$$LP = 2(pl + pt + lt)$$</p>
+
+    <div class="box">
+      <p><strong>Contoh soal:</strong></p>
+      <p>Sebuah tiang rumah adat berbentuk balok memiliki panjang 20 cm, lebar 20 cm, dan tinggi 300 cm. Tentukan volume tiang tersebut.</p>
+      <p class="math">$$V = 20 \times 20 \times 300 = 120000 \text{ cm}^3$$</p>
+      <p>Jadi, volume tiang = <strong>120.000 cm³</strong>.</p>
+    </div>
+  </div>
+
+  <h2>3. Kesimpulan</h2>
+
+  <p>
+    Berdasarkan hasil analisis, Rumah Adat Bantaeng menunjukkan adanya penerapan konsep matematika yang terintegrasi dalam budaya masyarakat. Bentuk segitiga pada atap mencerminkan konsep geometri yang berkaitan dengan keseimbangan dan kekuatan struktur, sehingga mampu menopang beban secara efektif. Sementara itu, tiang berbentuk balok menunjukkan konsep bangun ruang yang memiliki panjang, lebar, dan tinggi serta berfungsi sebagai penopang utama bangunan.
+  </p>
+
+  <p>
+    Pada bagian tangga, bentuk trapesium terlihat dari perbedaan panjang sisi atas dan bawah serta sisi miring, yang menunjukkan adanya konsep proporsi dan keseimbangan dalam desain. Selain itu, pola ventilasi yang tersusun secara teratur menunjukkan adanya pola berulang yang dapat dimodelkan sebagai barisan aritmetika dan transformasi geometri berupa translasi.
+  </p>
+
+  <p>
+    Secara keseluruhan, keempat unsur tersebut membuktikan bahwa masyarakat telah menerapkan konsep matematika seperti geometri bangun datar dan ruang, pola, simetri, serta keteraturan secara intuitif dalam kehidupan sehari-hari. Hal ini menunjukkan bahwa matematika tidak hanya bersifat teoritis, tetapi juga hadir dalam budaya lokal sebagai bagian dari kearifan masyarakat.
+  </p>
+
+  <h2>4. Daftar Pustaka</h2>
+
+  <ul>
+    <li>Nurkhafifah, S., Pailokol, N. S., & Megawanti, P. (2021). <em>Eksplorasi Etnomatematika Terhadap Konsep Geometri Pada Struktur Bangunan Rumah Joglo Semar Tinandhu</em>. 1(58), 92–105.</li>
+    <li>Putra, A. (2022). <em>Jurnal Riset Pembelajaran Matematika Systematic Literature Review: Etnomatematika</em>. 4(April), 5–12.</li>
+    <li>Rismayani. (2022). <em>Etnomatematika: Eksplorasi Konsep Geometri dalam Konstruksi Rumah Adat Buton sebagai Bahan Pembelajaran Matematika Sekolah Dasar</em>. 1(1), 15–23.</li>
+    <li>Ruek, V. S. D. S., & Padmasari, E. (2022). <em>Eksplorasi Etnomatematika pada Rumah Adat Tradisional Bubungan Tinggi Kalimantan Selatan</em>. 5, 262–271.</li>
+    <li>Widya, I. A., Susilo, G., & Khotimah, H. (n.d.). <em>Eksplorasi Etnomatematika Pada Rumah Adat Lamin Pemung Tawai Suku Dayak Kenyah</em>.</li>
+  </ul>
+
+</main>
+
+<footer class="mt-20 bg-zinc-900 text-zinc-300">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between gap-3 text-sm">
+    <p>© 2025 · Aspek Matematika Rumah Adat Bantaeng</p>
+
+    <p>
+      <a 
+        href="https://rifanarrifki1179-dev.github.io/benteng_somba_opu/" 
+        target="_blank"
+        class="text-amber-400 hover:text-amber-300 underline underline-offset-4 transition"
+      >
+        Benteng Somba Opu
+      </a>
+    </p>
+  </div>
+</footer>
+
+<div id="pageOverlay" class="page-overlay"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const body = document.body;
+  const overlay = document.getElementById("pageOverlay");
+  const menuBtn = document.getElementById("menuBtn");
+  const menuIcon = document.getElementById("menuIcon");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const menuBackdrop = document.getElementById("menuBackdrop");
+
+  if (menuBtn && mobileMenu && menuIcon && menuBackdrop) {
+    menuBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      mobileMenu.classList.toggle("open");
+      menuBackdrop.classList.toggle("open");
+      body.classList.toggle("menu-open");
+
+      menuIcon.textContent = mobileMenu.classList.contains("open") ? "×" : "☰";
+    });
+
+    menuBackdrop.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      menuBackdrop.classList.remove("open");
+      body.classList.remove("menu-open");
+      menuIcon.textContent = "☰";
+    });
+  }
+
+  const links = document.querySelectorAll('a[href]:not([href^="#"]):not([target="_blank"])');
+
+  links.forEach(link => {
+    link.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+      if (!href || href.startsWith("javascript:")) return;
+
+      e.preventDefault();
+
+      body.classList.add("is-leaving");
+      if (overlay) overlay.classList.add("is-active");
+
+      setTimeout(() => {
+        window.location.href = href;
+      }, 420);
+    });
+  });
+
+  window.addEventListener("pageshow", () => {
+    body.classList.remove("is-leaving");
+    body.classList.remove("menu-open");
+    if (overlay) overlay.classList.remove("is-active");
+  });
+
+  if (typeof pannellum !== "undefined") {
+    pannellum.viewer("mini-panorama", {
+      type: "equirectangular",
+      panorama: "assets/360_images/01.jpg",
+      autoLoad: true,
+      showZoomCtrl: false,
+      compass: false,
+      hfov: 110,
+      pitch: 0,
+      yaw: 0
+    });
+  }
+});
+</script>
+
+</body>
+</html>
